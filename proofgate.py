@@ -33,8 +33,8 @@ class Verdict:
 def verify(contract):
     env={}
     for name,typ in contract["vars"].items():
-        mk = z3.Int if typ=="int" else z3.Bool if typ=="bool" else None
-        if mk is None: raise ValueError(f"unsupported type {typ} (int/bool only, stated limit)")
+        mk = z3.Int if typ=="int" else z3.Bool if typ=="bool" else z3.Real if typ=="float" else None
+        if mk is None: raise ValueError(f"unsupported type {typ} (int/bool/float only, stated limit)")
         env[name]=mk(name); env[name+"_"]=mk(name+"_")
     s=z3.Solver(); s.set("timeout",contract.get("timeout_ms",5000))
     for e in contract.get("requires",[]): s.add(compile_expr(e,env))

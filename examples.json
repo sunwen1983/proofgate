@@ -1,0 +1,1 @@
+{"vars":{"balance":"int","amount":"int"},"requires":["amount>0","amount<=balance","balance>=0"],"transition":{"balance":"balance-amount"},"ensures":["balance_>=0"]}
