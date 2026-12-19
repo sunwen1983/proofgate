@@ -23,3 +23,4 @@ Sibling of [mcpgate](https://github.com/sunwen1983/mcpgate): mcpgate routes and 
 - Conservation: transfer preserves a+b, verified for all amounts
 - State machine: status transitions stay in range
 - CLI: `python3 cli.py examples.json`
+- Counterexample-guided repair: `repair.suggest(contract)` finds missing guards that make it verified
