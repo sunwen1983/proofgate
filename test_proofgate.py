@@ -24,3 +24,10 @@ def test_conservation():
     c={"vars":{"a":"int","b":"int","amount":"int"},"requires":["amount>0","amount<=a","a>=0","b>=0"],
        "transition":{"a":"a-amount","b":"b+amount"},"ensures":["a_+b_==a+b","a_>=0"]}
     assert verify(c).status=="verified"
+def test_library_all_verified():
+    from contracts.library import LIBRARY
+    for name,c in LIBRARY.items(): assert verify(c).status=="verified", name
+def test_repair_finds_guard():
+    from repair import suggest
+    fixed,added=suggest({"vars":{"balance":"int","amount":"int"},"requires":["amount>0"],"transition":{"balance":"balance-amount"},"ensures":["balance_>=0"]})
+    assert added==["amount<=balance"] and verify(fixed).status=="verified"
