@@ -32,3 +32,6 @@ pip install z3-solver
 python3 cli.py examples.json
 python3 demo.py
 ```
+
+## Gate universe
+[mcpgate](https://github.com/sunwen1983/mcpgate) routes agent traffic; ProofGate verifies its correctness. Integration: `mcpgate_integration.md`.
