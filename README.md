@@ -24,3 +24,4 @@ Sibling of [mcpgate](https://github.com/sunwen1983/mcpgate): mcpgate routes and 
 - State machine: status transitions stay in range
 - CLI: `python3 cli.py examples.json`
 - Counterexample-guided repair: `repair.suggest(contract)` finds missing guards that make it verified
+- HTTP service: `python3 server.py` then POST /verify or /repair with a contract JSON
