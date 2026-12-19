@@ -43,3 +43,12 @@ def test_multistep():
        "requires":["x>0","y>0","x<=a","y<=b+x","a>=0","b>=0"],
        "transition":{"a":"a-x","b":"b+x-y"},"ensures":["a_>=0","b_>=0","a_+b_==a+b-y"]}
     assert verify(c).status=="verified"
+def test_replay_blocked_and_recheck():
+    from gate import IdempotentGate
+    c={"vars":{"balance":"int","amount":"int"},"requires":["amount>0","amount<=balance","balance>=0"],
+       "transition":{"balance":"balance-amount"},"ensures":["balance_>=0"]}
+    g=IdempotentGate({"transfer":c}); bank={"balance":100}
+    h=lambda a: {"state":{"balance":bank["balance"]-a["amount"]}}
+    assert "result" in g.call("transfer",{"amount":30},h,{"balance":100},"k1")
+    assert "replay" in g.call("transfer",{"amount":30},h,{"balance":100},"k1")["error"]
+    assert "recheck" in g.call("transfer",{"amount":30},h,{"balance":10},"k2")["error"]
