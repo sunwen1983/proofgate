@@ -1,0 +1,9 @@
+[build-system]
+requires=["setuptools"]
+[project]
+name="proofgate"
+version="0.2.0"
+description="SMT-verified contracts for AI agent tool calls"
+dependencies=["z3-solver"]
+[project.scripts]
+proofgate="cli:main"
