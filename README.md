@@ -25,3 +25,10 @@ Sibling of [mcpgate](https://github.com/sunwen1983/mcpgate): mcpgate routes and 
 - CLI: `python3 cli.py examples.json`
 - Counterexample-guided repair: `repair.suggest(contract)` finds missing guards that make it verified
 - HTTP service: `python3 server.py` then POST /verify or /repair with a contract JSON
+
+## Install
+```bash
+pip install z3-solver
+python3 cli.py examples.json
+python3 demo.py
+```
