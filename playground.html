@@ -1,0 +1,7 @@
+<!doctype html><title>ProofGate Playground</title>
+<h1>ProofGate Playground</h1>
+<p>SMT-verified contracts for AI agent tool calls. POST a contract to /verify.</p>
+<textarea id=c rows=8 cols=80>{"vars":{"balance":"int","amount":"int"},"requires":["amount>0"],"transition":{"balance":"balance-amount"},"ensures":["balance_>=0"]}</textarea><br>
+<button onclick="fetch('/verify',{method:'POST',body:document.getElementById('c').value}).then(r=>r.text()).then(t=>document.getElementById('o').textContent=t)">Verify</button>
+<button onclick="fetch('/repair',{method:'POST',body:document.getElementById('c').value}).then(r=>r.text()).then(t=>document.getElementById('o').textContent=t)">Repair</button>
+<pre id=o></pre>

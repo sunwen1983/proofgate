@@ -9,7 +9,7 @@ def compile_expr(src, env):
     tree=ast.parse(src, mode="eval").body
     def ev(n):
         if isinstance(n, ast.Constant):
-            if isinstance(n.value,(int,bool)): return n.value
+            if isinstance(n.value,(int,bool,str)): return n.value
             raise ValueError(f"constant not allowed: {n.value!r}")
         if isinstance(n, ast.Name):
             if n.id not in env: raise ValueError(f"unknown var {n.id}")
@@ -33,8 +33,8 @@ class Verdict:
 def verify(contract):
     env={}
     for name,typ in contract["vars"].items():
-        mk = z3.Int if typ=="int" else z3.Bool if typ=="bool" else z3.Real if typ=="float" else None
-        if mk is None: raise ValueError(f"unsupported type {typ} (int/bool/float only, stated limit)")
+        mk = z3.Int if typ=="int" else z3.Bool if typ=="bool" else z3.Real if typ=="float" else z3.String if typ=="string" else None
+        if mk is None: raise ValueError(f"unsupported type {typ} (int/bool/float/string)")
         env[name]=mk(name); env[name+"_"]=mk(name+"_")
     s=z3.Solver(); s.set("timeout",contract.get("timeout_ms",5000))
     for e in contract.get("requires",[]): s.add(compile_expr(e,env))

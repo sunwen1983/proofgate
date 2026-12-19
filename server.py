@@ -4,6 +4,8 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from proofgate import verify
 from repair import suggest
 class H(BaseHTTPRequestHandler):
+    def do_GET(self):
+        data=open('playground.html','rb').read(); self.send_response(200); self.send_header('Content-Type','text/html'); self.end_headers(); self.wfile.write(data)
     def do_POST(self):
         body=json.loads(self.rfile.read(int(self.headers['Content-Length'])))
         if self.path=='/verify':

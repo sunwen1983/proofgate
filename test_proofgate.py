@@ -31,3 +31,15 @@ def test_repair_finds_guard():
     from repair import suggest
     fixed,added=suggest({"vars":{"balance":"int","amount":"int"},"requires":["amount>0"],"transition":{"balance":"balance-amount"},"ensures":["balance_>=0"]})
     assert added==["amount<=balance"] and verify(fixed).status=="verified"
+def test_string_contract():
+    c={"vars":{"role":"string","deleted":"bool"},"requires":['role=="admin"'],
+       "transition":{"deleted":"True"},"ensures":["deleted_"]}
+    assert verify(c).status=="verified"
+    c2=dict(c,requires=['role=="user"'],ensures=["deleted_==False"])
+    assert verify(c2).status=="counterexample"
+def test_multistep():
+    # two transfers conserve total and never negative: verify composed transition
+    c={"vars":{"a":"int","b":"int","x":"int","y":"int"},
+       "requires":["x>0","y>0","x<=a","y<=b+x","a>=0","b>=0"],
+       "transition":{"a":"a-x","b":"b+x-y"},"ensures":["a_>=0","b_>=0","a_+b_==a+b-y"]}
+    assert verify(c).status=="verified"
