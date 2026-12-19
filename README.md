@@ -18,3 +18,8 @@ buggy call: {'error': 'contract not verified: counterexample', ...}
 Verifies the contract + declared transition, not arbitrary code. int/bool only. Nonlinear/timeout cases return unknown. Conformance needs state exposed by the tool result.
 
 Sibling of [mcpgate](https://github.com/sunwen1983/mcpgate): mcpgate routes and meters agent traffic; ProofGate verifies its correctness.
+
+## Examples
+- Conservation: transfer preserves a+b, verified for all amounts
+- State machine: status transitions stay in range
+- CLI: `python3 cli.py examples.json`

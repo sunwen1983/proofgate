@@ -16,3 +16,11 @@ def test_conditional_transition():
     c={"vars":{"balance":"int","amount":"int"},"requires":["amount>0","balance>=0"],
        "transition":{"balance":"balance-amount if amount<=balance else balance"},"ensures":["balance_>=0","balance_<=balance"]}
     assert verify(c).status=="verified"
+def test_string_enum():
+    c={"vars":{"status":"int","amount":"int"},"requires":["status>=0","status<=2","amount>0"],
+       "transition":{"status":"1 if status==0 else status"},"ensures":["status_>=0","status_<=2"]}
+    assert verify(c).status=="verified"
+def test_conservation():
+    c={"vars":{"a":"int","b":"int","amount":"int"},"requires":["amount>0","amount<=a","a>=0","b>=0"],
+       "transition":{"a":"a-amount","b":"b+amount"},"ensures":["a_+b_==a+b","a_>=0"]}
+    assert verify(c).status=="verified"
