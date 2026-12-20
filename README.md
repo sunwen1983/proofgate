@@ -2,6 +2,8 @@
 
 **SMT-verified contracts for AI agent tool calls.** Rattle proves code correct at the language level. ProofGate verifies agent tool contracts at runtime: write `requires`/`ensures`, Z3 checks whether any input can violate them. UNSAT = verified for all inputs. SAT = concrete counterexample. Timeout = `unknown`, never dressed up as verified.
 
+Model-agnostic by design: verification happens outside the model, so the same contract holds no matter which model or agent framework makes the call.
+
 - Safe AST expression compiler (no eval), int/bool contracts, conditional transitions
 - MCP gate: a tool call is allowed only with a verified contract receipt
 - Runtime conformance: actual state transition checked against the declared one; mismatch quarantined
