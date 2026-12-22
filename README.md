@@ -4,6 +4,8 @@
 
 Model-agnostic by design: verification happens outside the model, so the same contract holds no matter which model or agent framework makes the call.
 
+The model proposes; deterministic code outside the model decides. That's the architecture NVIDIA's NOCA harness argues for, and the agent-containment layer a16z's Big Ideas 2027 calls part of the developer stack. ProofGate is the evidence gate in that layer: no tool call runs without a contract check and an audit receipt. Mapping the five NOCA controls onto this stack: [write-up](https://dev.to/sunwen1983/nvidia-just-said-the-quiet-part-out-loud-the-model-cant-police-itself-495m).
+
 - Safe AST expression compiler (no eval), int/bool contracts, conditional transitions
 - MCP gate: a tool call is allowed only with a verified contract receipt
 - Runtime conformance: actual state transition checked against the declared one; mismatch quarantined
